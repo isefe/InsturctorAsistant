@@ -1,0 +1,28 @@
+{
+  "scores": {
+    "example": 0.0,
+    "process": 0.0,
+    "technical": 100.0,
+    "code": 0.0
+  },
+  "normalized_percentages": {
+    "example": 0.0,
+    "process": 0.0,
+    "technical": 100.0,
+    "code": 0.0
+  },
+  "selected_style": "technical",
+  "secondary_style": null,
+  "confidence": "explicit",
+  "teaching_blend": {
+    "example": 0.0,
+    "process": 0.0,
+    "technical": 100.0,
+    "code": 0.0
+  },
+  "top_reasons": [
+    "User selected the presentation style explicitly."
+  ],
+  "profile_summary": "explicit user override",
+  "cluster_summaries": []
+}

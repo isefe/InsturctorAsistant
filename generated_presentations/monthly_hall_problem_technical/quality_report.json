@@ -1,0 +1,20 @@
+{
+  "topic": "monthly hall problem",
+  "selected_style": "technical",
+  "chosen_courses": [],
+  "retrieved_chunk_count": 0,
+  "slide_count": 7,
+  "layout_counts": {
+    "concept": 3,
+    "comparison": 2,
+    "interaction": 1,
+    "conclusion": 1
+  },
+  "density_warnings": [],
+  "topic_validation_passed": true,
+  "layout_validation_passed": true,
+  "structure_validation_passed": true,
+  "compile_success": false,
+  "pdf_path": null,
+  "error_message": "LaTeX compile failed after 3 repair attempts."
+}

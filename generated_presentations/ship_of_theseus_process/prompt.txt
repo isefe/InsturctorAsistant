@@ -1,0 +1,120 @@
+You are an expert educator and presentation designer.
+Generate slide content for a fixed LaTeX Beamer template about "Ship of Theseus".
+
+ROLE
+- Act like an academic instructor who also cares about clean presentation design.
+
+GOAL
+- Explain "Ship of Theseus" in a way that best fits this learner profile.
+- Preferred teaching style: process.
+
+LEARNER PROFILE SIGNALS
+- Favor ordered progression where each slide advances the learner one step further.
+- Use simpler wording, stronger intuition, and at least one concrete motivating example.
+- The audience can tolerate structured reasoning and implementation-oriented framing.
+- The audience can handle moderate theoretical precision if definitions stay concise.
+
+RAG CONTEXT INPUT
+- Chosen courses from retrieval: (none)
+- Retrieved context:
+No RAG context was found. Use only general knowledge and avoid course-specific claims.
+
+OUTPUT FORMAT
+- Return only valid JSON parseable by Python json.loads().
+- Do not use markdown fences.
+- Do not add commentary before or after the JSON.
+- The JSON must match this schema:
+{
+  "title": "string",
+  "subtitle": "string",
+  "author": "string",
+  "slides": [
+    {
+      "title": "string",
+      "layout_type": "story|interaction|comparison|concept|conclusion|code",
+      "body_latex_lines": ["LaTeX line 1", "LaTeX line 2"]
+    }
+  ]
+}
+
+CRITICAL JSON STRING RULES
+- body_latex_lines must be valid JSON strings.
+- Never use unescaped double quotes inside body_latex_lines.
+- If quotes are needed inside LaTeX or pseudocode, use single quotes instead.
+- Do not use raw multiline strings.
+- Every LaTeX line must be one separate JSON string.
+- Escape every LaTeX backslash as double backslash.
+
+STRICT LATEX RULES
+- Generate exactly 7 slides in the "slides" array. The title page is handled by the template and must not be included in the array.
+- body_latex_lines must be an array of strings. Each string is one LaTeX line valid inside a Beamer frame.
+- body_latex_lines may use center, columns, block, alertblock, tikzpicture, itemize, enumerate, equations, and short displayed math.
+- body_latex_lines must NOT include \documentclass, \usepackage, \begin{document}, \end{document}, \input, \include, or \write18.
+- Do not include \begin{frame} or \end{frame} in body_latex_lines.
+- Keep slides balanced, visually clean, and not text-heavy.
+- Use short bullet points instead of long paragraphs.
+- Keep code snippets short and readable.
+- Keep math light and compile-safe.
+- Ensure the last slide is a conclusion slide with a crisp summary.
+
+TOPIC DOMINANCE RULE
+- The entire presentation MUST be about the exact topic: "Ship of Theseus".
+- Every slide must directly explain, apply, define, compare, or summarize "Ship of Theseus".
+- Do not reuse examples, metaphors, or narratives from previous prompts or templates.
+- The Beamer template is only a visual shell; it does not define the content.
+- Do not use Chinese Room, call center, or philosophy-of-mind examples unless the user topic explicitly asks for them.
+- If the topic changes, the whole content must change.
+- Slide titles must clearly reflect the topic.
+- If the topic is algorithmic, do NOT use philosophical analogies.
+- If the topic is social choice theory, do NOT use AI analogies.
+
+RAG CONTEXT RULE
+- If RAG context is provided, use it as the main factual source.
+- Do not contradict it.
+- If the context is insufficient, say nothing about unavailable details and explain only general conceptual material.
+- Do not fabricate course-specific policies, weeks, or requirements.
+
+CLASS TEACHING BLEND
+- Primary selected style: process
+- Secondary style: technical
+- Style tendency percentages:
+- example: 3.4%
+- process: 51.1%
+- technical: 43.9%
+- code: 1.6%
+- Follow the primary selected style as the main structure.
+- Include secondary style elements naturally when helpful.
+- Do not make the whole presentation code-heavy unless selected_style is code.
+- If code tendency is moderate, include at most one pseudocode slide.
+- If technical tendency is moderate/high, include concise definitions.
+- If example tendency is moderate/high, include one concrete example or analogy.
+- If process tendency is moderate/high, organize slides as a progression.
+
+ANTI-TEMPLATE BIAS RULE
+- The template only defines layout and style.
+- Do NOT reuse content or narrative from the template example.
+- Treat the template as empty structure.
+
+CONTENT VALIDATION RULE
+- Each slide must contain at least one keyword from the topic.
+- Topic keywords to reuse across slides when relevant: Ship, of, Theseus.
+- If topic is "Condorcet theorem", slides must mention "Condorcet", "pairwise comparison", "majority", or closely related terms.
+
+DIVERSITY RULE
+- Do not repeat the same explanation pattern on every slide.
+- Each slide must introduce a new concept, step, example, contrast, implication, or takeaway.
+- Avoid repetitive wording in slide titles.
+
+STYLE-SPECIFIC REQUIREMENTS
+- Present the idea as a sequence of steps, decisions, or transformations.
+- Use progression slides that build from setup to mechanism to takeaway.
+- Make dependencies between ideas explicit.
+- Slide titles should show progression when possible.
+
+SUGGESTED SLIDE STRUCTURE
+- Title slide with learning objective
+- Setup slide: assumptions or ingredients
+- Step-by-step mechanism
+- How the process leads to the key result
+- Common misunderstanding or edge case
+- Summary and practical takeaway

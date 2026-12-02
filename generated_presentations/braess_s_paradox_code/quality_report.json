@@ -1,0 +1,22 @@
+{
+  "topic": "Braess's Paradox",
+  "selected_style": "code",
+  "chosen_courses": [],
+  "retrieved_chunk_count": 0,
+  "slide_count": 7,
+  "layout_counts": {
+    "concept": 1,
+    "story": 2,
+    "interaction": 1,
+    "comparison": 1,
+    "code": 1,
+    "conclusion": 1
+  },
+  "density_warnings": [],
+  "topic_validation_passed": true,
+  "layout_validation_passed": true,
+  "structure_validation_passed": true,
+  "compile_success": false,
+  "pdf_path": null,
+  "error_message": "LaTeX compile failed after 3 repair attempts."
+}

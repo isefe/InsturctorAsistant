@@ -1,0 +1,152 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{crane}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows}
+
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{navigation symbols}{}
+
+\title{The Monthly Hall Problem}
+\subtitle{A Framework for Sequential Probabilistic Decision-Making}
+\author{Expert Educator}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Introduction to the Monthly Hall Problem}
+\begin{itemize}
+\item \textbf{Origin:} An extension of the classic Monty Hall problem.
+\item \textbf{Core Idea:} Sequential decisions over discrete periods ('months') with initially hidden outcomes.
+\item \textbf{Key Elements:}
+\begin{itemize}
+\item Initial choice from a set of options.
+\item Partial information revelation by a host.
+\item Opportunity to revise choice based on new information.
+\end{itemize}
+\item \textbf{Focus:} Analyzing optimal strategies in dynamic, information-evolving environments over multiple iterations.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Formalizing the Monthly Hall Scenario}
+\begin{itemize}
+\item \textbf{Components:}
+\begin{itemize}
+\item \textbf{Doors ($N$):} $N \ge 3$ doors, one with a prize, others goats.
+\item \textbf{Prize Location:} Uniformly random across doors for each monthly trial.
+\item \textbf{Player's Choice:} Player selects an initial door $d_i$.
+\item \textbf{Host's Action:} Host, knowing prize location, opens $k$ non-prize doors from $D \setminus \{d_i\}$ ($1 \le k < N-1$).
+\item \textbf{Decision Point:} Player chooses to stick with $d_i$ or switch to an unopened door.
+\item \textbf{Monthly Iteration:} The entire process repeats $M$ times; parameters $N, k$ may vary.
+\end{itemize}
+\item \textbf{Objective:} Maximize total prizes won over $M$ months.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Single-Trial Dilemma: A Probabilistic Foundation}
+\begin{columns}
+\column{0.48\textwidth}
+\begin{alertblock}{Initial Intuition Fallacy}
+\begin{itemize}
+\item Many assume remaining doors have $1/2$ chance post-host reveal.
+\item Ignores the host's *informed* (non-random) door selection.
+\item This fallacy applies to each single 'month' in the problem.
+\end{itemize}
+\end{alertblock}
+\column{0.48\textwidth}
+\begin{block}{Correct Probabilistic Analysis}
+\begin{itemize}
+\item Initial $P(P_i) = 1/N$ for all $i$.
+\item Host's action changes conditional probabilities: $P(P_i | \text{Host opens } d_j)$.
+\item Chosen door $P(P_i)$ remains $1/N$. Remaining unchosen doors concentrate probability $(N-1-k)/N$.
+\end{itemize}
+\end{block}
+\end{columns}
+\begin{itemize}
+\item This foundational understanding is crucial for the sequential nature of the problem.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Sequential Play: The 'Monthly' Dimension}
+\begin{alertblock}{Think About This}
+Pause and test the key idea before moving on.
+\end{alertblock}
+
+\begin{itemize}
+\item \textbf{Repeated Game:} The problem involves $M$ independent iterations.
+\begin{itemize}
+\item Each 'month' is a fresh instance with new prize placement.
+\item Past outcomes do not influence current month's prize location.
+\end{itemize}
+\item \textbf{Strategic Implications:}
+\begin{itemize}
+\item Optimal single-month strategy applies identically to every month.
+\item No 'learning' about underlying prize distribution, as it resets.
+\item \textbf{Player Psychology:} Repeated play can influence perceived risk and decision-making.
+\end{itemize}
+\item \textbf{Expected Wins:} Over $M$ months, expected wins $= M \times P(\text{win in one month})$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Optimal Strategy: Embracing the Switch}
+\begin{itemize}
+\item \textbf{Core Strategy:} Always switch doors for each individual trial (month).
+\item Initial probabilities: $P(\text{chosen}) = 1/N$; $P(\text{all unchosen}) = (N-1)/N$.
+\item Host's informed action (opening $k$ goat doors) concentrates the $(N-1)/N$ probability onto the remaining unopened unchosen doors.
+\item Switching leverages this higher concentrated probability compared to sticking.
+\item \textbf{Example ($N=3, k=1$):} $P(\text{stick}) = 1/3$, $P(\text{switch}) = 2/3$.
+\item This robust strategy applies independently to each month of the Monthly Hall Problem.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Common Misconceptions and Cognitive Biases}
+\begin{columns}
+\column{0.48\textwidth}
+\begin{alertblock}{Misconception: Equiprobability}
+\begin{itemize}
+\item Many believe remaining doors have $1/2$ chance after host reveals.
+\item Ignores the host's *informed* (non-random) door selection.
+\item This fallacy can persist across multiple monthly iterations.
+\end{itemize}
+\end{alertblock}
+\column{0.48\textwidth}
+\begin{block}{Bias: Anchoring Effect}
+\begin{itemize}
+\item Players 'anchor' to their initial choice, reluctant to switch.
+\item This psychological bias overrides probabilistic reasoning in repeated scenarios.
+\item Often stems from a 'my first choice is best' heuristic.
+\end{itemize}
+\end{block}
+\end{columns}
+\begin{itemize}
+\item Understanding these biases is critical for consistently applying the optimal strategy.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion: Mastering the Monthly Hall Problem}
+\begin{center}
+\textbf{\Large Key Takeaways from the Monthly Hall Problem}
+\end{center}
+\begin{itemize}
+\item \textbf{Conditional Probability is Key:} Host's informed action fundamentally alters probabilities.
+\item \textbf{Value of Information:} Door opening non-equally redistributes probability, identifying incorrect options.
+\item \textbf{Optimal Strategy: Switch:} Always switch to maximize win probability after a goat door reveal.
+\item \textbf{Independence of Trials:} Past outcomes don't alter future prize locations, but perception can be influenced.
+\item \textbf{Overcoming Intuition:} Highlights divergence between intuition and rigorous probability, a key decision science skill.
+\end{itemize}
+\vfill
+\begin{center}
+Thank you.
+\end{center}
+\end{frame}
+
+\end{document}

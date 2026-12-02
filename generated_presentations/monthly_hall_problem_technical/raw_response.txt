@@ -1,0 +1,156 @@
+{
+  "title": "The Monthly Hall Problem",
+  "subtitle": "A Framework for Sequential Probabilistic Decision-Making",
+  "author": "Expert Educator",
+  "slides": [
+    {
+      "title": "Introduction to the Monthly Hall Problem",
+      "layout_type": "concept",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "\\item \\textbf{Origin:} A conceptual extension of the classic Monty Hall problem.",
+        "\\item \\textbf{Core Idea:} Involves a series of decisions, often repeated over discrete periods (e.g., 'months'), where outcomes are initially hidden.",
+        "\\item \\textbf{Key Elements:}",
+        "\\begin{itemize}",
+        "\\item Initial Choice: Selection from a set of options.",
+        "\\item Information Revelation: Partial disclosure of non-chosen options.",
+        "\\item Opportunity to Switch: Revision of the initial choice based on new information.",
+        "\\end{itemize}",
+        "\\item \\textbf{Focus:} Analyzing optimal strategies in dynamic, information-evolving environments over multiple iterations of the Monthly Hall Problem.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "Formalizing the Monthly Hall Scenario",
+      "layout_type": "concept",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "\\item \\textbf{Components of the Monthly Hall Problem:}",
+        "\\begin{itemize}",
+        "\\item \\textbf{Set of Doors (Choices):} $D = \\{d_1, d_2, \\dots, d_N\\}$, with $N \\ge 3$. One door conceals a prize, others goats.",
+        "\\item \\textbf{Prize Distribution:} The prize's initial location is uniformly random across $D$ for each monthly trial.",
+        "\\item \\textbf{Player's Initial Choice:} The player selects $d_i \\in D$.",
+        "\\item \\textbf{Host's Action:} After the player's choice, the host, who knows the prize location, opens $k$ (where $1 \\le k < N-1$) doors from $D \\setminus \\{d_i\\}$ that do not contain the prize.",
+        "\\item \\textbf{Decision Point:} The player is then offered to stick with $d_i$ or switch to one of the remaining unopened doors.",
+        "\\item \\textbf{Monthly Iteration:} This entire process is repeated $M$ times (e.g., monthly). Parameters ($N, k$) may be fixed or vary.",
+        "\\end{itemize}",
+        "\\item \\textbf{Objective:} Maximize the total number of prizes won over $M$ months in the Monthly Hall Problem.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "The Single-Trial Dilemma: A Probabilistic Foundation",
+      "layout_type": "comparison",
+      "body_latex_lines": [
+        "\\begin{columns}",
+        "\\column{0.48\\textwidth}",
+        "\\begin{alertblock}{Initial Intuition}",
+        "Post-revelation, with two doors remaining, many assume probabilities become $1/2$ for each.",
+        "This fallacy ignores the host's biased information and selection process.",
+        "Applies to each single 'month' of the Monthly Hall Problem.",
+        "\\end{alertblock}",
+        "\\column{0.48\\textwidth}",
+        "\\begin{block}{Correct Probabilistic Analysis}",
+        "Let $P(P_i)$ be the probability the prize is behind door $i$.",
+        "Initial $P(P_i) = 1/N$ for all $i$.",
+        "Host's action changes conditional probabilities: $P(P_i | \\text{Host opens } d_j)$.",
+        "The probability of the prize being behind the initially chosen door remains $1/N$.",
+        "The total probability for the *set* of unchosen doors that were *not* opened by the host becomes $(N-1-k)/N$.",
+        "\\end{block}",
+        "\\end{columns}",
+        "\\begin{itemize}",
+        "\\item This foundational understanding is crucial for the sequential nature of the Monthly Hall Problem.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "Sequential Play: The 'Monthly' Dimension",
+      "layout_type": "interaction",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "\\item \\textbf{Repeated Game:} The Monthly Hall Problem involves $M$ independent iterations.",
+        "\\begin{itemize}",
+        "\\item Each 'month' is a fresh instance of the game, with new prize placement.",
+        "\\item Outcomes from previous months do not directly influence the prize location in the current month.",
+        "\\end{itemize}",
+        "\\item \\textbf{Implications for Strategy:}",
+        "\\begin{itemize}",
+        "\\item Since each trial is independent, the optimal strategy for a single 'month' applies identically to every month.",
+        "\\item There is no 'learning' about the underlying prize distribution across months, as it's reset.",
+        "\\item \\textbf{Player Psychology:} However, repeated play can influence a player's perceived risk and decision-making over the Monthly Hall Problem's duration.",
+        "\\end{itemize}",
+        "\\item \\textbf{Expected Wins:} Over $M$ months, the expected number of wins is $M \\times P(\\text{win in one month})$.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "Optimal Strategy: Embracing the Switch",
+      "layout_type": "concept",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "\\item \\textbf{Core Strategy:} In the Monthly Hall Problem, the optimal strategy for each individual trial (month) is to always switch doors.",
+        "\\item \\textbf{Probabilistic Justification:}",
+        "\\begin{itemize}",
+        "\\item Initially, $P(\\text{prize behind chosen door}) = 1/N$.",
+        "\\item Thus, $P(\\text{prize behind one of other } N-1 \\text{ doors}) = (N-1)/N$.",
+        "\\item The host opens $k$ goat doors from the unchosen set, revealing no new information about the chosen door's state.",
+        "\\item The entire $(N-1)/N$ probability mass is now concentrated among the remaining $(N-1-k)$ unchosen, unopened doors.",
+        "\\item Switching to any one of these remaining doors offers a higher probability of winning compared to sticking.",
+        "\\end{itemize}",
+        "\\item \\textbf{For $N=3, k=1$ (classic case):}",
+        "\\begin{itemize}",
+        "\\item $P(\\text{stick and win}) = 1/3$.",
+        "\\item $P(\\text{switch and win}) = 2/3$.",
+        "\\end{itemize}",
+        "\\item This robust strategy applies independently to each month of the Monthly Hall Problem."
+      ]
+    },
+    {
+      "title": "Common Misconceptions and Cognitive Biases",
+      "layout_type": "comparison",
+      "body_latex_lines": [
+        "\\begin{columns}",
+        "\\column{0.48\\textwidth}",
+        "\\begin{alertblock}{Misconception: Equiprobability}",
+        "\\begin{itemize}",
+        "\\item After the host opens a door, many believe the two remaining closed doors each have a $1/2$ chance.",
+        "\\item \\textbf{Why it's wrong:} Ignores the fact that the host's choice is not random; it's conditional on knowing where the prize is.",
+        "\\item This fallacy can persist over multiple monthly iterations of the Monthly Hall Problem.",
+        "\\end{itemize}",
+        "\\end{alertblock}",
+        "\\column{0.48\\textwidth}",
+        "\\begin{block}{Bias: Anchoring Effect}",
+        "\\begin{itemize}",
+        "\\item Players may 'anchor' to their initial choice, feeling a stronger ownership or reluctance to change.",
+        "\\item This psychological bias can override logical probabilistic reasoning, especially in a repeated scenario like the Monthly Hall Problem.",
+        "\\item \\textbf{Heuristic:} 'My first choice must be good, I'll stick with it.'",
+        "\\end{itemize}",
+        "\\end{block}",
+        "\\end{columns}",
+        "\\begin{itemize}",
+        "\\item Understanding these biases is critical for consistently applying the optimal strategy in the Monthly Hall Problem.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "Conclusion: Mastering the Monthly Hall Problem",
+      "layout_type": "conclusion",
+      "body_latex_lines": [
+        "\\begin{center}",
+        "\\textbf{\\Large Key Takeaways from the Monthly Hall Problem}",
+        "\\end{center}",
+        "\\begin{itemize}",
+        "\\item \\textbf{Conditional Probability is Key:} The host's informed action fundamentally alters the probabilities.",
+        "\\item \\textbf{Value of Information:} New information (door opening) does not redistribute probability equally; it informs which original options were incorrect.",
+        "\\item \\textbf{Optimal Strategy: Switch:} In each monthly iteration, switching your choice after a goat door is revealed dramatically increases your odds of winning.",
+        "\\item \\textbf{Independence of Trials:} Each 'month' is an independent event; past outcomes do not alter future prize locations, but human perception can be influenced.",
+        "\\item \\textbf{Overcoming Intuition:} The Monthly Hall Problem highlights the divergence between intuitive reasoning and rigorous probabilistic calculation, a critical skill in decision science.",
+        "\\end{itemize}",
+        "\\vfill",
+        "\\begin{center}",
+        "Thank you.",
+        "\\end{center}"
+      ]
+    }
+  ]
+}

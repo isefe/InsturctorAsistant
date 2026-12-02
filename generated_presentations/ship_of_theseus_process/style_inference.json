@@ -1,0 +1,49 @@
+{
+  "scores": {
+    "example": 0.88,
+    "process": 13.166,
+    "technical": 11.319,
+    "code": 0.415
+  },
+  "normalized_percentages": {
+    "example": 3.4,
+    "process": 51.1,
+    "technical": 43.9,
+    "code": 1.6
+  },
+  "selected_style": "process",
+  "secondary_style": "technical",
+  "confidence": "medium",
+  "teaching_blend": {
+    "example": 3.4,
+    "process": 51.1,
+    "technical": 43.9,
+    "code": 1.6
+  },
+  "top_reasons": [
+    "Process is primary, with meaningful technical support.",
+    "Cluster 0 is 46.0% of class; strengths: Mathematics I, Mathematics II; weaknesses: Computer Engineering Design II, Essentials of Res.Paper Writ., Intr.to Electronics Laboratory.",
+    "Cluster 1 is 38.0% of class; strengths: Physics I Laboratory, Physics I, Essentials of Res.Paper Writ.; weaknesses: Compiler Design, Unknown Course, Unknown Course.",
+    "Cluster 2 is 16.0% of class; strengths: Intr.to Electronics Laboratory, Computer Engineering Design II, Signal&Systems for Comp.Eng.; weaknesses: Mathematics I, Physics I Laboratory, Physics I."
+  ],
+  "profile_summary": "Process is primary, with meaningful technical support.",
+  "cluster_summaries": [
+    "Cluster 0 is 46.0% of class; strengths: Mathematics I, Mathematics II; weaknesses: Computer Engineering Design II, Essentials of Res.Paper Writ., Intr.to Electronics Laboratory.",
+    "Cluster 1 is 38.0% of class; strengths: Physics I Laboratory, Physics I, Essentials of Res.Paper Writ.; weaknesses: Compiler Design, Unknown Course, Unknown Course.",
+    "Cluster 2 is 16.0% of class; strengths: Intr.to Electronics Laboratory, Computer Engineering Design II, Signal&Systems for Comp.Eng.; weaknesses: Mathematics I, Physics I Laboratory, Physics I."
+  ],
+  "dominant_strengths": [
+    "Computer Engineering Design II",
+    "Physics I Laboratory",
+    "Physics II Laboratory",
+    "Physics I",
+    "Essentials of Res.Paper Writ."
+  ],
+  "dominant_weaknesses": [
+    "Computer Engineering Design II",
+    "Essentials of Res.Paper Writ.",
+    "Intr.to Electronics Laboratory",
+    "Tech. Communic.for Comp.Eng.",
+    "Analysis of Algorithms I"
+  ]
+}

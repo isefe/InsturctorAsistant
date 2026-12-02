@@ -1,0 +1,2 @@
+RAG retrieval failed. Falling back to general knowledge.
+ConnectError: [Errno 11001] getaddrinfo failed

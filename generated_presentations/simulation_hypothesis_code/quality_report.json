@@ -1,0 +1,24 @@
+{
+  "topic": "Simulation Hypothesis",
+  "selected_style": "code",
+  "chosen_courses": [],
+  "retrieved_chunk_count": 0,
+  "slide_count": 7,
+  "layout_counts": {
+    "story": 2,
+    "interaction": 1,
+    "concept": 1,
+    "code": 1,
+    "comparison": 1,
+    "conclusion": 1
+  },
+  "density_warnings": [
+    "Slide 4 has 29 lines; max is 28."
+  ],
+  "topic_validation_passed": true,
+  "layout_validation_passed": true,
+  "structure_validation_passed": true,
+  "compile_success": false,
+  "pdf_path": null,
+  "error_message": "LaTeX compile failed after 3 repair attempts."
+}

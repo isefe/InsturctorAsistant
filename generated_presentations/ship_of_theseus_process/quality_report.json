@@ -1,0 +1,15 @@
+{
+  "topic": "Ship of Theseus",
+  "selected_style": "process",
+  "chosen_courses": [],
+  "retrieved_chunk_count": 0,
+  "slide_count": 0,
+  "layout_counts": {},
+  "density_warnings": [],
+  "topic_validation_passed": false,
+  "layout_validation_passed": false,
+  "structure_validation_passed": false,
+  "compile_success": false,
+  "pdf_path": null,
+  "error_message": "Slide 3 has invalid layout_type 'process'. Allowed values: ['code', 'comparison', 'concept', 'conclusion', 'interaction', 'story']."
+}

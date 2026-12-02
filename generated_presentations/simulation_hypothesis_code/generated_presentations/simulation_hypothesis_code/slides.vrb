@@ -1,0 +1,25 @@
+\frametitle{Algorithmic Perspective: Simulating a Universe}
+\begin{block}{Conceptualizing a 'Simulation Engine'}
+A simulation engine manages state, physics, and agent interactions for an advanced civilization.
+\end{block}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\begin{alertblock}{Core Simulation Loop (Pseudocode)}
+\begin{verbatim}
+def run_sim(state):
+    while True:
+        state = apply_physics(state) # Physics update
+        for agent in state.agents:   # Agent actions
+            agent.update(state)
+        state = handle_events(state) # Event processing
+        state.time += delta_t        # Advance time
+        optimize_resources()         # Render/optimize
+\end{verbatim}
+\end{alertblock}
+\column{0.38\textwidth}
+\begin{itemize}
+\item \textbf{Foundational:} State (particles, forces), Rules (physics algorithms).
+\item \textbf{Efficiency:} Resource optimization (e.g., on-demand rendering).
+\item \textbf{Outcomes:} Emergence of complex phenomena (like consciousness).
+\end{itemize}
+\end{columns}

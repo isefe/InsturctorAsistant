@@ -1,0 +1,143 @@
+{
+  "title": "Understanding the Prisoner's Dilemma",
+  "subtitle": "A Core Concept in Game Theory",
+  "author": "Expert Educator",
+  "slides": [
+    {
+      "title": "Introduction: What is the Prisoner's Dilemma?",
+      "original_layout_type": "concept",
+      "layout_type": "concept",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "    \\item The \\textbf{Prisoner's Dilemma} is a foundational concept in game theory.",
+        "    \\item It illustrates a conflict between individual rationality and collective optimality.",
+        "    \\item \\textbf{Goal:} To understand how individually rational choices can lead to a collectively worse outcome.",
+        "    \\item This dilemma arises in many real-world scenarios, from economics to politics.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "The Setup: A Classic Scenario",
+      "original_layout_type": "story",
+      "layout_type": "story",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "    \\item Two suspects, Prisoner A and Prisoner B, are arrested for a crime.",
+        "    \\item The police lack sufficient evidence for a major conviction, only for a minor one.",
+        "    \\item The prisoners are interrogated separately; they cannot communicate.",
+        "    \\item Each prisoner faces a choice: \\textit{Confess} or \\textit{Remain Silent}.",
+        "    \\item This scenario sets the stage for analyzing their individual decisions under uncertainty.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "Defining the Choices and Consequences",
+      "original_layout_type": "interaction",
+      "layout_type": "interaction",
+      "body_latex_lines": [
+        "\\begin{block}{Choices for Each Prisoner}",
+        "    \\begin{itemize}",
+        "        \\item \\textbf{Confess (Defect)}: Implicate the other prisoner.",
+        "        \\item \\textbf{Remain Silent (Cooperate)}: Stay loyal to the other prisoner.",
+        "    \\end{itemize}",
+        "\\end{block}",
+        "",
+        "\\begin{block}{Potential Outcomes (Years in Prison)}",
+        "    \\begin{itemize}",
+        "        \\item \\textbf{Both Confess:} Both get a moderate sentence (e.g., 5 years each).",
+        "        \\item \\textbf{One Confesses, Other Stays Silent:} Confessor goes free, silent one gets a severe sentence (e.g., 10 years).",
+        "        \\item \\textbf{Both Remain Silent:} Both get a light sentence for the minor crime (e.g., 1 year each).",
+        "    \\end{itemize}",
+        "\\end{block}",
+        "This structure creates the \\textbf{Prisoner's Dilemma} through individual incentives."
+      ]
+    },
+    {
+      "title": "Visualizing Outcomes: The Payoff Matrix",
+      "original_layout_type": "concept",
+      "layout_type": "concept",
+      "body_latex_lines": [
+        "\\begin{center}",
+        "    \\begin{tabular}{|c|c|c|}",
+        "        \\cline{2-3}",
+        "        \\multicolumn{1}{c|}{} & \\textbf{Prisoner B Confesses} & \\textbf{Prisoner B Remains Silent} \\\\",
+        "        \\hline",
+        "        \\textbf{Prisoner A Confesses} & A: 5 years, B: 5 years & A: 0 years, B: 10 years \\\\",
+        "        \\hline",
+        "        \\textbf{Prisoner A Remains Silent} & A: 10 years, B: 0 years & A: 1 year, B: 1 year \\\\",
+        "        \\hline",
+        "    \\end{tabular}",
+        "\\end{center}",
+        "",
+        "\\begin{itemize}",
+        "    \\item This \\textbf{payoff matrix} quantifies the consequences for each prisoner.",
+        "    \\item \\textbf{Lower numbers} are better outcomes (fewer years in prison).",
+        "    \\item The core of the \\textbf{Dilemma} is in understanding individual motivations within this matrix.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "The Individual Rationality Trap",
+      "original_layout_type": "interaction",
+      "layout_type": "interaction",
+      "body_latex_lines": [
+        "Let's analyze Prisoner A's decision, assuming Prisoner B's choice:",
+        "\\begin{enumerate}[<+->]",
+        "    \\item \\textbf{If B Confesses:} A's choices are: 5 years (Confess) vs. 10 years (Silent). A chooses \\textbf{Confess}.",
+        "    \\item \\textbf{If B Remains Silent:} A's choices are: 0 years (Confess) vs. 1 year (Silent). A chooses \\textbf{Confess}.",
+        "\\end{enumerate}",
+        "",
+        "\\begin{alertblock}{Dominant Strategy}",
+        "    For Prisoner A, \\textbf{Confess} is the better choice regardless of what Prisoner B does. This is a \\textit{dominant strategy}.",
+        "\\end{alertblock}",
+        "The exact same logic applies to Prisoner B. Both prisoners rationally choose to Confess, leading to the \\textbf{Prisoner's Dilemma} outcome."
+      ]
+    },
+    {
+      "title": "The Nash Equilibrium and Suboptimal Outcome",
+      "original_layout_type": "concept",
+      "layout_type": "concept",
+      "body_latex_lines": [
+        "\\begin{columns}",
+        "    \\begin{column}{0.5\\textwidth}",
+        "        \\begin{block}{Nash Equilibrium}",
+        "            \\begin{itemize}",
+        "                \\item A state where no player can improve their outcome by unilaterally changing their strategy, assuming others' strategies remain fixed.",
+        "                \\item In the Prisoner's Dilemma, the \\textbf{(Confess, Confess)} outcome is the Nash Equilibrium.",
+        "                \\item Neither prisoner can reduce their sentence by changing their mind if the other sticks to 'Confess'.",
+        "            \\end{itemize}",
+        "        \\end{block}",
+        "    \\end{column}",
+        "    \\begin{column}{0.5\\textwidth}",
+        "        \\begin{alertblock}{The Dilemma}",
+        "            \\begin{itemize}",
+        "                \\item Individual rationality leads both to \\textbf{(Confess, Confess)}: 5 years each.",
+        "                \\item However, the collectively optimal outcome is \\textbf{(Remain Silent, Remain Silent)}: 1 year each.",
+        "                \\item This highlights the conflict: pursuing self-interest leads to a worse outcome for everyone.",
+        "            \\end{itemize}",
+        "        \\end{alertblock}",
+        "    \\end{column}",
+        "\\end{columns}"
+      ]
+    },
+    {
+      "title": "Conclusion: Key Takeaways of the Prisoner's Dilemma",
+      "original_layout_type": "conclusion",
+      "layout_type": "conclusion",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "    \\item The \\textbf{Prisoner's Dilemma} demonstrates how individual rational actions can lead to a collectively irrational (suboptimal) outcome.",
+        "    \\item It introduces the concept of a \\textbf{dominant strategy} and \\textbf{Nash Equilibrium}.",
+        "    \\item \\textbf{Core Conflict:} Trust vs. Self-Interest. The lack of trust and communication prevents cooperation.",
+        "    \\item \\textbf{Real-World Applications:}",
+        "    \\begin{itemize}",
+        "        \\item Price wars between competing companies.",
+        "        \\item Arms races between nations.",
+        "        \\item Environmental agreements (e.g., reducing pollution).",
+        "    \\end{itemize}",
+        "    \\item Understanding this dilemma is crucial for designing incentives that promote cooperation.",
+        "\\end{itemize}"
+      ]
+    }
+  ]
+}

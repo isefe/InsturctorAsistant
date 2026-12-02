@@ -1,0 +1,157 @@
+{
+  "title": "Braess's Paradox",
+  "subtitle": "When Adding Capacity Harms Network Performance",
+  "author": "Expert Educator",
+  "slides": [
+    {
+      "title": "Understanding Braess's Paradox",
+      "layout_type": "concept",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "  \\item A counter-intuitive phenomenon in network theory.",
+        "  \\item States that adding capacity (e.g., a new road, more bandwidth) to a network can sometimes \\textit{reduce} its overall efficiency.",
+        "  \\item This happens because users, acting in their self-interest to optimize their individual path, collectively degrade system performance.",
+        "  \\item Key Takeaway: Individual rationality does not always lead to collective optimality.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "Setting the Stage: A Simple Traffic Network",
+      "layout_type": "story",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "  \\item Imagine a network where drivers commute from a \\textbf{Start} (S) node to an \\textbf{End} (E) node.",
+        "  \\item Each driver's goal: Minimize their own travel time.",
+        "  \\item Travel time on a road segment (edge) depends on its traffic load ($x$ drivers):",
+        "    \\begin{itemize}",
+        "      \\item \\textbf{Congestable segments}: $T(x) = ax + b$ (time increases with traffic).",
+        "      \\item \\textbf{Fixed-time segments}: $T(x) = C$ (time is constant, regardless of traffic).",
+        "    \\end{itemize}",
+        "  \\item This models a \\textbf{user equilibrium} \\textemdash a state where no driver can reduce their travel time by unilaterally changing their route.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "Case Study: The Four-Node Network (Before)",
+      "layout_type": "story",
+      "body_latex_lines": [
+        "\\begin{center}",
+        "  \\begin{tikzpicture}[node distance=3cm, auto, thick]",
+        "    \\node (S) {S};",
+        "    \\node (A) [above right of=S] {A};",
+        "    \\node (B) [below right of=S] {B};",
+        "    \\node (E) [right of=A, xshift=3cm] {E};",
+        "    \\draw[->] (S) -- (A) node[midway, above] {$T(x_1) = x_1$};",
+        "    \\draw[->] (S) -- (B) node[midway, below] {$T = 80$};",
+        "    \\draw[->] (A) -- (E) node[midway, above] {$T = 80$};",
+        "    \\draw[->] (B) -- (E) node[midway, below] {$T(x_2) = x_2$};",
+        "  \\end{tikzpicture}",
+        "\\end{center}",
+        "\\begin{itemize}",
+        "  \\item Two paths from S to E:",
+        "    \\begin{itemize}",
+        "      \\item \\textbf{Path 1 (S-A-E)}: Cost $T_{SA} + T_{AE} = x_{SA} + 80$",
+        "      \\item \\textbf{Path 2 (S-B-E)}: Cost $T_{SB} + T_{BE} = 80 + x_{BE}$",
+        "    \\end{itemize}",
+        "  \\item Let total number of drivers be $N=100$.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "User Equilibrium Before the New Road",
+      "layout_type": "interaction",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "  \\item Drivers distribute themselves until the travel time on all chosen paths is equal (User Equilibrium).",
+        "  \\item Let $x_1$ drivers take S-A-E and $x_2$ drivers take S-B-E. So, $x_1 + x_2 = N$.",
+        "  \\item At equilibrium, costs must be equal:",
+        "    \\[ x_1 + 80 = 80 + x_2 \\]",
+        "    \\[ x_1 = x_2 \\]",
+        "  \\item Since $x_1 + x_2 = 100$, we get $x_1 = 50$ and $x_2 = 50$.",
+        "  \\item \\textbf{Travel Time per Driver}:",
+        "    \\begin{itemize}",
+        "      \\item Path 1: $50 + 80 = \\textbf{130 units}$.",
+        "      \\item Path 2: $80 + 50 = \\textbf{130 units}$.",
+        "    \\end{itemize}",
+        "  \\item The system is in a stable state where no individual driver can improve their time.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "The Paradox: Adding a 'Faster' Link (A-B)",
+      "layout_type": "comparison",
+      "body_latex_lines": [
+        "\\begin{center}",
+        "  \\begin{tikzpicture}[node distance=3cm, auto, thick]",
+        "    \\node (S) {S};",
+        "    \\node (A) [above right of=S] {A};",
+        "    \\node (B) [below right of=S] {B};",
+        "    \\node (E) [right of=A, xshift=3cm] {E};",
+        "    \\draw[->] (S) -- (A) node[midway, above] {$T(x_1) = x_1$};",
+        "    \\draw[->] (S) -- (B) node[midway, below] {$T = 80$};",
+        "    \\draw[->] (A) -- (E) node[midway, above] {$T = 80$};",
+        "    \\draw[->] (B) -- (E) node[midway, below] {$T(x_2) = x_2$};",
+        "    \\draw[->, red, ultra thick] (A) -- (B) node[midway, above] {\\color{red}$T = 0$};",
+        "  \\end{tikzpicture}",
+        "\\end{center}",
+        "\\begin{itemize}",
+        "  \\item A new, seemingly beneficial link (A-B) with \\textbf{zero travel time} is added.",
+        "  \\item New paths emerge, e.g., \\textbf{S-A-B-E}: Cost $T_{SA} + T_{AB} + T_{BE} = x_{SA} + 0 + x_{BE}$.",
+        "  \\item Drivers will now be attracted to S-A because it's initially cheap. Then A-B offers a 'free' shortcut.",
+        "  \\item In the new equilibrium, all drivers may choose S-A-B-E. If all $N=100$ drivers take this, then $x_{SA}=100$ and $x_{BE}=100$.",
+        "  \\item \\textbf{New Travel Time per Driver}: $100 + 0 + 100 = \\textbf{200 units}$.",
+        "  \\item This is significantly worse than the previous 130 units per driver! This is \\textbf{Braess's Paradox}.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "Modeling Driver Choice: An Algorithmic Perspective",
+      "layout_type": "code",
+      "body_latex_lines": [
+        "\\begin{block}{Individual Path Selection Logic}",
+        "\\begin{verbatim}",
+        "function choose_best_path(curr_loc, dest, net_state):",
+        "  shortest_time = infinity",
+        "  best_path = None",
+        "",
+        "  all_paths = find_simple_paths(curr_loc, dest)",
+        "",
+        "  for path in all_paths:",
+        "    # Estimate path time given network state",
+        "    # (network state includes traffic on segments)",
+        "    est_time = calc_path_cost(path, net_state)",
+        "",
+        "    if est_time < shortest_time:",
+        "      shortest_time = est_time",
+        "      best_path = path",
+        "",
+        "  return best_path",
+        "\\end{verbatim}",
+        "\\end{block}",
+        "\\begin{itemize}",
+        "  \\item Braess's Paradox arises because \\texttt{net\\_state} is dynamic and influenced by \\textit{all} drivers' simultaneous, greedy choices.",
+        "  \\item The \\texttt{best\\_path} for an individual can degrade the \\texttt{net\\_state} for everyone else, leading to a higher system-wide cost.",
+        "\\end{itemize}"
+      ]
+    },
+    {
+      "title": "Real-World Relevance & Managing Braess's Paradox",
+      "layout_type": "conclusion",
+      "body_latex_lines": [
+        "\\begin{itemize}",
+        "  \\item \\textbf{Urban Planning}: Sometimes, closing a road or making a one-way street can paradoxically \\textit{improve} traffic flow.",
+        "  \\item \\textbf{Data Networks}: Adding more bandwidth to a network might increase latency if routing protocols direct too much traffic through the new link, causing congestion elsewhere.",
+        "  \\item \\textbf{Logistics & Supply Chains}: Adding a new distribution route might not always shorten delivery times if it overloads shared resources.",
+        "\\end{itemize}",
+        "\\begin{alertblock}{Mitigation Strategies}",
+        "\\begin{itemize}",
+        "  \\item \\textbf{Centralized Control}: Directing traffic to enforce system-optimal routes.",
+        "  \\item \\textbf{Pricing/Tolls}: Introduce costs on congested links to discourage overuse.",
+        "  \\item \\textbf{Dynamic Routing}: Intelligent systems that adapt to real-time conditions and avoid paradox-inducing equilibria.",
+        "  \\item \\textbf{Careful Design}: Thorough simulation and analysis of network changes before implementation to predict user behavior.",
+        "\\end{itemize}",
+        "\\end{alertblock}"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #111827;
+  background: #f3f4f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.9), rgba(243, 244, 246, 0.96) 40%, rgba(229, 231, 235, 0.9) 100%);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    background 200ms ease;
+}
+
+html.dark body {
+  color: #e5e7eb;
+  background:
+    radial-gradient(circle at top, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.94) 45%, rgba(2, 6, 23, 0.98) 100%);
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.45);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

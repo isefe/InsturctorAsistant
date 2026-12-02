@@ -1,0 +1,25 @@
+\frametitle{Modeling Driver Choice: An Algorithmic Perspective}
+\begin{block}{Individual Path Selection Logic}
+\begin{verbatim}
+function choose_best_path(curr_loc, dest, net_state):
+  shortest_time = infinity
+  best_path = None
+
+  all_paths = find_simple_paths(curr_loc, dest)
+
+  for path in all_paths:
+    # Estimate path time given network state
+    # (network state includes traffic on segments)
+    est_time = calc_path_cost(path, net_state)
+
+    if est_time < shortest_time:
+      shortest_time = est_time
+      best_path = path
+
+  return best_path
+\end{verbatim}
+\end{block}
+\begin{itemize}
+  \item Braess's Paradox arises because \texttt{net\_state} is dynamic and influenced by \textit{all} drivers' simultaneous, greedy choices.
+  \item The \texttt{best\_path} for an individual can degrade the \texttt{net\_state} for everyone else, leading to a higher system-wide cost.
+\end{itemize}
