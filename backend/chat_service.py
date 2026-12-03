@@ -3,11 +3,10 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional
 
 from backend.schemas import ChatMessage, ChatResponse, ChunkSource
+from evren_client import generate_text
 from rag_test_gemini import (
-    CHAT_MODEL,
     apply_aliases,
     build_classroom_profile,
-    client,
     embed_query,
     keep_only_courses,
     normalize_course_tokens,
@@ -148,8 +147,7 @@ Kullanici Sorusu:
 Context:
 {context}
 """
-    response = client.models.generate_content(model=CHAT_MODEL, contents=prompt)
-    return (response.text or "").strip()
+    return generate_text(prompt)
 
 
 def answer_chat(message: str, history: Optional[List[ChatMessage]] = None) -> ChatResponse:

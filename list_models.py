@@ -1,15 +1,6 @@
-import os
-from dotenv import load_dotenv
-from google import genai
+from evren_client import get_evren_model, list_evren_models
 
-load_dotenv()
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-models = client.models.list()
-
-for m in models:
-    name = getattr(m, "name", "")
-    # embed destekleyenleri yakalamaya çalışalım
-    # (kütüphaneye göre alanlar değişebiliyor, o yüzden güvenli basıyoruz)
-    supported = getattr(m, "supported_actions", None) or getattr(m, "supported_methods", None)
-    print(name, supported)
+print(f"Configured EVREN model/router: {get_evren_model()}")
+for model_id in list_evren_models():
+    print(model_id)

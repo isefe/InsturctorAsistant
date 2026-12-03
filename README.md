@@ -1,12 +1,12 @@
 # Course Teaching Assistant
 
-Supabase'teki ders verilerini Gemini ile sorgulayan FastAPI + React tabanlı RAG arayüzü.
+Supabase'teki ders verilerini EVREN ile sorgulayan FastAPI + React tabanlı RAG arayüzü. Mevcut RAG vektörleriyle uyumluluk için sorgu embedding'leri Gemini ile üretilmeye devam eder.
 
 ## Gereksinimler
 
 - Python 3.10+
 - Node.js 18+
-- Gemini API anahtarı
+- EVREN ve Gemini API anahtarları
 - `course_chunks` verileri ve `match_course_chunks_smart` RPC'si hazır bir Supabase projesi
 
 ## Kurulum ve çalıştırma
@@ -21,7 +21,9 @@ python -m venv .venv
 Copy-Item .env.example .env
 ```
 
-`.env` dosyasına `SUPABASE_URL`, `SUPABASE_KEY` ve `GEMINI_API_KEY` değerlerini girin. Ardından iki ayrı terminal açın.
+`.env` dosyasına `SUPABASE_URL`, `SUPABASE_KEY`, `GEMINI_API_KEY` ve `EVREN_API_KEY` değerlerini girin. `EVREN_MODEL` varsayılan olarak `auto` değerini kullanır. Ardından iki ayrı terminal açın.
+
+EVREN ilk istekte `terms_not_accepted` hatası verirse hesabınızdan güncel kullanım şartlarını onaylayın. Anahtarınıza açık modelleri `python list_models.py` ile görebilirsiniz.
 
 **Terminal 1 - backend:**
 

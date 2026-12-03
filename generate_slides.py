@@ -3,22 +3,11 @@
 import os
 import json
 import subprocess
-from dotenv import load_dotenv
-from google import genai
+from evren_client import generate_text
 
 # ---------------------------------------------------------
 # 1. AYARLAR VE API İSTEMCİLERİ
 # ---------------------------------------------------------
-load_dotenv()
-
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-
-if not GEMINI_API_KEY:
-    raise RuntimeError("Missing env vars. Ensure GEMINI_API_KEY is set in .env")
-
-client = genai.Client(api_key=GEMINI_API_KEY)
-CHAT_MODEL = "models/gemini-2.5-flash"
-
 # ---------------------------------------------------------
 # 2. KÜME VE SLAYT İÇERİĞİ ÜRETİMİ (İNGİLİZCE PROMPT & RAG'SIZ)
 # ---------------------------------------------------------
@@ -77,9 +66,9 @@ def generate_slide_for_cluster(cluster, topic_query, index):
       {{ "type": "...", "data": {{...}} }}
     ]
     """
-    resp = client.models.generate_content(model=CHAT_MODEL, contents=prompt, config={"response_mime_type": "application/json"})
+    raw_response = generate_text(prompt)
     try:
-        return json.loads(resp.text)
+        return json.loads(raw_response)
     except Exception as e:
         print(f"Hata: JSON parse edilemedi. Cluster {cluster['cluster_id']}.")
         return []
@@ -408,7 +397,7 @@ main().catch(console.error);
     os.remove("_temp_generator.js")
 
 # ---------------------------------------------------------
-# 4. ANA ÇALIŞTIRMA DÖNGÜSÜ (RAG YOK, SADECE GEMINI)
+# 4. ANA ÇALIŞTIRMA DÖNGÜSÜ (RAG YOK, SADECE EVREN)
 # ---------------------------------------------------------
 if __name__ == "__main__":
     clusters = load_clusters()
@@ -418,7 +407,7 @@ if __name__ == "__main__":
         if not q:
             break
 
-        print(f"\n🧠 Sadece Gemini'ın bilgi birikimi ile '{q}' konusu için slaytlar hazırlanıyor...")
+        print(f"\n🧠 EVREN ile '{q}' konusu için slaytlar hazırlanıyor...")
 
         all_slides_data = []
         for index, cluster in enumerate(clusters[:3]):
